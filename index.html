@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가구 배치도 | 이 가구가 우리 집에 들어갈까?</title>
+<meta name="description" content="방 크기를 넣고 가구를 실제 치수대로 끌어다 놓으세요. 겹치는 곳, 문이 걸리는 곳, 좁은 통로를 바로 알려 줍니다. 가입 없이 바로 쓸 수 있어요.">
+<link rel="canonical" href="https://tngus842655.github.io/furniture/">
+<meta name="theme-color" content="#1d5590">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가구 배치도 | 이 가구가 우리 집에 들어갈까?">
+<meta property="og:description" content="방 크기를 넣고 가구를 실제 치수대로 끌어다 놓으세요. 겹치는 곳, 문이 걸리는 곳, 좁은 통로를 바로 알려 줍니다. 가입 없이 바로 쓸 수 있어요.">
+<meta property="og:url" content="https://tngus842655.github.io/furniture/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://tngus842655.github.io/furniture/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="파란 건축 도면 위에 침대, 책상, 옷장을 놓은 방 배치도">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d5590'/%3E%3Cpath d='M5 27V5h22v22h-9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M8 27a10 10 0 0 1 10-10v10' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Orbit&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+  <aside class="parts" aria-label="가구 넣기">
+    <h1>가구 배치도</h1>
+
+    <form class="fit" id="fit" novalidate>
+      <h2>사려는 가구가 들어갈까?</h2>
+      <div class="dims">
+        <label>가로 <input id="fitW" type="number" inputmode="numeric" min="10" max="1000" value="120"></label>
+        <label>깊이 <input id="fitD" type="number" inputmode="numeric" min="10" max="1000" value="60"></label>
+        <label>높이 <input id="fitH" type="number" inputmode="numeric" min="1" max="400" value="75"></label>
+      </div>
+      <button type="submit" class="primary">자리 찾아보기</button>
+      <div class="answer" id="answer" role="status" hidden></div>
+    </form>
+
+    <div class="scroll" id="catalog"></div>
+  </aside>
+
+  <main class="board" id="board">
+    <div class="tools">
+      <button type="button" id="undo">되돌리기</button>
+      <button type="button" id="redo">다시 하기</button>
+      <span class="hint" id="hint"></span>
+    </div>
+    <canvas id="plan" tabindex="0" role="application" aria-label="방 도면. 가구를 고른 뒤 방향키로 옮기고 R 키로 돌립니다."></canvas>
+    <div class="quick" id="quick" hidden>
+      <button type="button" data-do="turn">돌리기</button>
+      <button type="button" data-do="copy">복제</button>
+      <button type="button" data-do="del">지우기</button>
+    </div>
+    <p class="keys">끌어서 옮기기 <b>R</b> 돌리기 <b>방향키</b> 1cm <b>Shift+방향키</b> 10cm <b>Delete</b> 지우기</p>
+  </main>
+
+  <aside class="title" aria-label="방 정보와 점검 결과">
+    <div class="shared" id="shared" hidden>
+      <p>받은 도면을 보고 있어요. 고쳐도 내 도면은 그대로예요.</p>
+      <button type="button" id="keep">내 도면으로 저장</button>
+      <button type="button" id="mine">내 도면으로 돌아가기</button>
+    </div>
+
+    <section class="room">
+      <input class="name" id="planName" maxlength="20" aria-label="도면 이름" placeholder="도면 이름">
+      <div class="dims">
+        <label>방 가로 <input id="roomW" type="number" inputmode="numeric" min="100" max="1500"></label>
+        <label>방 세로 <input id="roomD" type="number" inputmode="numeric" min="100" max="1500"></label>
+      </div>
+      <p class="area" id="area"></p>
+    </section>
+
+    <section class="pick" id="pick" hidden></section>
+
+    <section class="check">
+      <h2 id="verdict" role="status"></h2>
+      <ul id="issues"></ul>
+    </section>
+
+    <section class="save">
+      <button type="button" class="primary" id="png">이미지로 저장</button>
+      <button type="button" class="primary" id="link">링크 복사</button>
+      <button type="button" id="clear">빈 방으로 시작</button>
+      <p id="note" role="status">입력한 내용은 이 브라우저에만 저장돼요.</p>
+    </section>
+  </aside>
+</div>
+<div class="ghost" id="ghost" hidden></div>
+<script src="catalog.js"></script>
+<script src="check.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
