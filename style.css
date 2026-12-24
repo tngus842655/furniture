@@ -88,6 +88,7 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; }
 .save #clear, .save p { grid-column: 1 / -1; }
 .save #clear { padding-block: 5px; font-size: 14px; }
 .save p { font-size: 13px; color: var(--ink2); }
+.save p a { color: inherit; }
 
 @media (max-width: 1180px) { .sheet { grid-template-columns: 236px minmax(0, 1fr) 284px; } .tiles { grid-template-columns: repeat(2, 1fr); } .keys { display: none; } }
 /* 창을 반만 열었을 때: 목록은 왼쪽에 두고, 표제란을 도면 아래로 내린다 */

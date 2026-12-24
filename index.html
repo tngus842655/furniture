@@ -18,6 +18,17 @@
 <meta property="og:image:alt" content="파란 건축 도면 위에 나무로 만든 작은 침대, 책상, 의자, 옷장이 놓인 모습">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d5590'/%3E%3Cpath d='M5 27V5h22v22h-9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M8 27a10 10 0 0 1 10-10v10' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<!-- 구글 애널리틱스: 방문자 수 측정 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JL9DWH0HK"></script>
+<script>
+  window["ga-disable-G-1JL9DWH0HK"] = location.hostname !== "tngus842655.github.io"; // 내 PC에서 연 것은 세지 않는다.
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // 공유 링크는 주소의 # 뒤에 방 도면이 들어 있으므로 그 부분을 빼고 보낸다. 아래 form의 action="./"도 같은 이유다.
+  gtag("set", { page_location: location.href.split("#")[0] });
+  gtag("js", new Date());
+  gtag("config", "G-1JL9DWH0HK");
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Orbit&display=swap">
@@ -28,7 +39,7 @@
   <aside class="parts" aria-label="가구 넣기">
     <h1>가구 배치도</h1>
 
-    <form class="fit" id="fit" novalidate>
+    <form class="fit" id="fit" action="./" novalidate>
       <h2>사려는 가구가 들어갈까?</h2>
       <div class="dims">
         <label>가로 <input id="fitW" type="number" inputmode="numeric" min="10" max="1000" value="120"></label>
@@ -85,6 +96,7 @@
       <button type="button" class="primary" id="link">링크 복사</button>
       <button type="button" id="clear">빈 방으로 시작</button>
       <p id="note" role="status">입력한 내용은 이 브라우저에만 저장돼요.</p>
+      <p>방문자 수를 알기 위해 <a href="https://www.google.com/policies/privacy/partners/" target="_blank" rel="noopener">구글 애널리틱스</a>를 쓰며, 이때 쿠키가 저장돼요.</p>
     </section>
   </aside>
 </div>
